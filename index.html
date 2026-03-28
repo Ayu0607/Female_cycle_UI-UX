@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CycleView — Clinician Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <span class="logo-mark">CycleView</span>
+    <span class="logo-sub">Clinical Intelligence</span>
+  </div>
+  <div class="patient-pill">
+    <div class="patient-avatar">SL</div>
+    <div class="patient-info">
+      <span class="patient-name">Sarah L., 29F</span>
+      <span class="patient-meta">MRN-004721 · Reproductive Endocrinology</span>
+    </div>
+  </div>
+  <div class="header-actions">
+    <div class="cycle-badge">Cycle <span>#7</span> · 28-day tracking window</div>
+    <div class="cycle-badge">Reviewed by <span>Dr. Patel</span> · Mar 28 2026</div>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Cycle Phases</div>
+      <div class="phase-list">
+        <div class="phase-item active">
+          <div class="phase-dot" style="background:var(--phase-menstrual)"></div>
+          <span class="phase-name">Menstrual</span>
+          <span class="phase-days">D1–5</span>
+        </div>
+        <div class="phase-item">
+          <div class="phase-dot" style="background:var(--phase-follicular)"></div>
+          <span class="phase-name">Follicular</span>
+          <span class="phase-days">D6–13</span>
+        </div>
+        <div class="phase-item">
+          <div class="phase-dot" style="background:var(--phase-ovulation)"></div>
+          <span class="phase-name">Ovulation</span>
+          <span class="phase-days">D14–16</span>
+        </div>
+        <div class="phase-item">
+          <div class="phase-dot" style="background:var(--phase-luteal)"></div>
+          <span class="phase-name">Luteal</span>
+          <span class="phase-days">D17–28</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Key Events Detected</div>
+      <div class="event-list">
+        <div class="event-item">
+          <div class="event-icon" style="background:rgba(78,205,196,0.15); color:var(--accent-teal)">◎</div>
+          <div class="event-text">
+            <span class="event-title">Ovulation Confirmed</span>
+            <span class="event-detail">Day 14 · LH Peak + BBT rise</span>
+          </div>
+        </div>
+        <div class="event-item">
+          <div class="event-icon" style="background:rgba(232,97,122,0.15); color:var(--accent-rose)">↑</div>
+          <div class="event-text">
+            <span class="event-title">Peak Pain</span>
+            <span class="event-detail">Day 1 · Score 8/10 (dysmenorrhea)</span>
+          </div>
+        </div>
+        <div class="event-item">
+          <div class="event-icon" style="background:rgba(240,160,80,0.15); color:var(--accent-amber)">⚡</div>
+          <div class="event-text">
+            <span class="event-title">Energy Nadir</span>
+            <span class="event-detail">Day 2 · Score 2/10</span>
+          </div>
+        </div>
+        <div class="event-item">
+          <div class="event-icon" style="background:rgba(155,127,232,0.15); color:var(--accent-violet)">↗</div>
+          <div class="event-text">
+            <span class="event-title">BBT Thermal Shift</span>
+            <span class="event-detail">Day 15 · +0.4°C above baseline</span>
+          </div>
+        </div>
+        <div class="event-item">
+          <div class="event-icon" style="background:rgba(123,198,122,0.15); color:var(--accent-sage)">★</div>
+          <div class="event-text">
+            <span class="event-title">Peak Energy</span>
+            <span class="event-detail">Day 12 · Score 9/10 (periovulatory)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Cycle Summary</div>
+      <div class="metric-grid">
+        <div class="metric-item">
+          <span class="metric-label">Cycle Length</span>
+          <span class="metric-value">28 <span style="font-size:11px;color:var(--text-muted)">days</span></span>
+          <span class="metric-sub">Within normal range</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">BBT Baseline</span>
+          <span class="metric-value">36.5 <span style="font-size:11px;color:var(--text-muted)">°C</span></span>
+          <span class="metric-sub">Post-shift: 36.9°C avg</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Luteal Phase</span>
+          <span class="metric-value">12 <span style="font-size:11px;color:var(--text-muted)">days</span></span>
+          <span class="metric-sub">D17–28, adequate</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Dysmenorrhea</span>
+          <span class="metric-value" style="color:var(--accent-rose)">8/10</span>
+          <span class="metric-sub">Day 1, clinically significant</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- Phase strip -->
+    <div class="phase-strip-wrap">
+      <div class="phase-strip-label">Cycle Timeline — Days 1–28</div>
+      <div class="phase-strip" id="phaseStrip"></div>
+    </div>
+
+    <!-- Day detail cards -->
+    <div>
+      <div class="phase-strip-label" style="margin-bottom:10px">
+        Selected Day Detail — <span id="selectedDayLabel" style="color:var(--text-secondary)">Day 14 (Ovulation)</span>
+      </div>
+      <div class="detail-bar" id="detailBar"></div>
+    </div>
+
+    <!-- Charts row 1 — BBT -->
+    <div class="charts-grid">
+      <div class="chart-card span2">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Basal Body Temperature — Full Cycle</div>
+            <div class="chart-subtitle">Follicular phase baseline vs. luteal phase thermal shift · Ovulation confirmed Day 14</div>
+          </div>
+          <div class="ovulation-marker">◎ OVL D14</div>
+        </div>
+        <canvas id="bbtChart" height="120"></canvas>
+      </div>
+    </div>
+
+    <!-- Charts row 2 — Pain & Energy -->
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Pain &amp; Bleeding Intensity</div>
+            <div class="chart-subtitle">Menstrual phase symptom burden</div>
+          </div>
+          <span class="chart-badge" style="background:rgba(232,97,122,0.15); color:var(--accent-rose)">DYSMENORRHEA</span>
+        </div>
+        <canvas id="painChart" height="150"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Energy Level Across Cycle</div>
+            <div class="chart-subtitle">Periovulatory peak · luteal dip pattern</div>
+          </div>
+          <span class="chart-badge" style="background:rgba(240,160,80,0.15); color:var(--accent-amber)">ENERGY</span>
+        </div>
+        <canvas id="energyChart" height="150"></canvas>
+      </div>
+    </div>
+
+    <!-- Charts row 3 — LH & Composite -->
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">LH Surge &amp; Hormone Window</div>
+            <div class="chart-subtitle">Urinary LH test results across cycle</div>
+          </div>
+          <span class="chart-badge" style="background:rgba(78,205,196,0.15); color:var(--accent-teal)">LH SURGE</span>
+        </div>
+        <canvas id="lhChart" height="150"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Composite Symptom Burden</div>
+            <div class="chart-subtitle">Pain + energy inverse relationship by phase</div>
+          </div>
+        </div>
+        <canvas id="compositeChart" height="150"></canvas>
+      </div>
+    </div>
+
+    <!-- Insights -->
+    <div class="insights-row">
+      <div class="insight-card alert">
+        <div class="insight-header">
+          <span class="insight-icon">⚠</span>
+          <span class="insight-title">Clinically Significant Dysmenorrhea</span>
+        </div>
+        <div class="insight-body">Pain scores of 8/10 on Day 1 and 6/10 on Day 2 suggest primary or secondary dysmenorrhea warranting further evaluation. Heavy bleeding concurrent with peak pain is consistent with prostaglandin-mediated cramping. Consider ruling out endometriosis.</div>
+      </div>
+      <div class="insight-card info">
+        <div class="insight-header">
+          <span class="insight-icon">◎</span>
+          <span class="insight-title">Ovulation Confirmed — Day 14</span>
+        </div>
+        <div class="insight-body">LH Peak on Day 14 with confirmed thermal shift (+0.4°C) on Day 15 is consistent with ovulation on schedule. The 12-day luteal phase (D17–28) is within adequate range (≥10 days). BBT remains elevated through Day 28, with no early drop suggesting corpus luteum competency.</div>
+      </div>
+      <div class="insight-card neutral">
+        <div class="insight-header">
+          <span class="insight-icon">↗</span>
+          <span class="insight-title">Periovulatory Energy Peak</span>
+        </div>
+        <div class="insight-body">Energy rises progressively through the follicular phase peaking at 9/10 on Day 12, consistent with estrogen-mediated mood and motivation effects. The mild luteal phase energy decline (Days 22–28) may reflect premenstrual tension. Does not meet clinical PMS threshold, but worth monitoring.</div>
+      </div>
+    </div>
+
+    <!-- Data table -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">Raw Cycle Data Log</div>
+          <div class="chart-subtitle">All 28 cycle days · Click row to inspect</div>
+        </div>
+      </div>
+      <div class="data-table-wrap">
+        <table id="dataTable">
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Phase</th>
+              <th>BBT (°C)</th>
+              <th>Pain</th>
+              <th>Bleeding</th>
+              <th>LH Test</th>
+              <th>Energy</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Chart.js CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<!-- App scripts -->
+<script src="data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
